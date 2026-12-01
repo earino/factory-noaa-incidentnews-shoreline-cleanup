@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-9a379cf1c32da2fe**
+
+[Dataset website](https://earino.github.io/factory-noaa-incidentnews-shoreline-cleanup/versions/v-9a379cf1c32da2fe/) · [GitHub release](https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/tag/v-9a379cf1c32da2fe) · [Hugging Face](https://huggingface.co/datasets/earino/factory-noaa-incidentnews-shoreline-cleanup/tree/v-9a379cf1c32da2fe) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: 62f9456796694ccb99318389c7ec85e6c693f0b25ab441a6e5d383dd9c13d69b
+<!-- /dataset-factory:links -->
+
 # Will a reported U.S. coastal oil spill require shoreline cleanup? Forward prediction from NOAA IncidentNews notification records
 
 At first notification to NOAA OR&R, will this oil spill later be recorded as having shoreline cleanup applied?

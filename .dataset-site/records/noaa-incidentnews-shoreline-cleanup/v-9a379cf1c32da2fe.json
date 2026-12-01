@@ -1,0 +1,313 @@
+{
+  "artifact_version": "62f9456796694ccb99318389c7ec85e6c693f0b25ab441a6e5d383dd9c13d69b",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "bytes": 578,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/LICENSE-EVIDENCE.json",
+      "hf_path": "LICENSE-EVIDENCE.json",
+      "sha256": "cca55bfc373bf2d9f5628120f8af0c31cf16421c592ad7a03db7f70b9e695221"
+    },
+    "LICENSE.md": {
+      "bytes": 966,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/LICENSE.md",
+      "hf_path": "LICENSE.md",
+      "sha256": "3f17d55c1a4bf00a21eabc630e20608610a649725ed95ccd8eb63806d2490260"
+    },
+    "README.md": {
+      "bytes": 4852,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/README.md",
+      "hf_path": "README.md",
+      "sha256": "9e80f142abc7c01d4fecaa551198d3667a64f0c2b26d3fb91c80b29377830fe3"
+    },
+    "SOURCES.json": {
+      "bytes": 807,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/SOURCES.json",
+      "hf_path": "SOURCES.json",
+      "sha256": "2fcea6fd23b1726167f40a898b8a1f9c3ec26704ca6ddf4e3a05097453420543"
+    },
+    "evaluation.json": {
+      "bytes": 3478,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/evaluation.json",
+      "hf_path": "evaluation.json",
+      "sha256": "091661c0502987e48af34f6119c5bc0c530a8ca4b6f1dc26aa10bd677d3b47d4"
+    },
+    "extract__meta.json": {
+      "bytes": 1192,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/extract__meta.json",
+      "hf_path": "extract/meta.json",
+      "sha256": "52a27ac5f1cb03cac72c7666ae3fb11ea914d9339632b0b49f390747969c0458"
+    },
+    "extract__private__holdout.csv": {
+      "bytes": 4729,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/extract__private__holdout.csv",
+      "hf_path": "extract/private/holdout.csv",
+      "sha256": "b637813be780ce0c5577ddb9baf63323314a7f86f7ebf4e20df44cc9e7dc627f"
+    },
+    "extract__public__eval.csv": {
+      "bytes": 4072,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/extract__public__eval.csv",
+      "hf_path": "extract/public/eval.csv",
+      "sha256": "2698cded472a2e1062ea89699982c4225cd5c97aa34dd85f1d2915a3e207a984"
+    },
+    "extract__public__train.csv": {
+      "bytes": 7165,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/extract__public__train.csv",
+      "hf_path": "extract/public/train.csv",
+      "sha256": "ba346b6ef376a11ca54aad79212b4f288986fd9e3120bce3dca596c4cefc9cd0"
+    },
+    "extract__quality.json": {
+      "bytes": 14205,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/extract__quality.json",
+      "hf_path": "extract/quality.json",
+      "sha256": "4580c7aae7a05b0a8c596431b6b5e62ac905b6252937b87a15eb645bfa94b560"
+    },
+    "get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/get_dataset.py",
+      "hf_path": "get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "qualification.json": {
+      "bytes": 17433,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/qualification.json",
+      "hf_path": "qualification.json",
+      "sha256": "0673a296db0a3b5234cdff5c9a6fb442d733b0f8aac0c2ef84b88e608006c372"
+    },
+    "reproduction__LICENSE-CC0-1.0.txt": {
+      "bytes": 7048,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__LICENSE-CC0-1.0.txt",
+      "hf_path": "reproduction/LICENSE-CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "reproduction__LICENSE-MIT.txt": {
+      "bytes": 1124,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__LICENSE-MIT.txt",
+      "hf_path": "reproduction/LICENSE-MIT.txt",
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c"
+    },
+    "reproduction__artifact_scrub.py": {
+      "bytes": 11369,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__artifact_scrub.py",
+      "hf_path": "reproduction/artifact_scrub.py",
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68"
+    },
+    "reproduction__build.py": {
+      "bytes": 25983,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__build.py",
+      "hf_path": "reproduction/build.py",
+      "sha256": "8fb86e5ceaec0c73200797665bdd8e0cc0f72c0d65feaebccb187e4c38bfcd77"
+    },
+    "reproduction__construction.json": {
+      "bytes": 15426,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__construction.json",
+      "hf_path": "reproduction/construction.json",
+      "sha256": "9147e8cfd9185ade79a17f5c3ffbf57250be6a7119bfa2fa0d23c1244e9c1ae9"
+    },
+    "reproduction__dataset_package.py": {
+      "bytes": 7927,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__dataset_package.py",
+      "hf_path": "reproduction/dataset_package.py",
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327"
+    },
+    "reproduction__dataset_run.py": {
+      "bytes": 12381,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__dataset_run.py",
+      "hf_path": "reproduction/dataset_run.py",
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57"
+    },
+    "reproduction__get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__get_dataset.py",
+      "hf_path": "reproduction/get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "reproduction__leakage_battery.py": {
+      "bytes": 17379,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__leakage_battery.py",
+      "hf_path": "reproduction/leakage_battery.py",
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3"
+    },
+    "reproduction__provenance.json": {
+      "bytes": 573,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__provenance.json",
+      "hf_path": "reproduction/provenance.json",
+      "sha256": "e35c4baa4c2011881a1800bc56f18861bd486234571fff9076dd7e8bebf17cd7"
+    },
+    "reproduction__qualify_dataset.py": {
+      "bytes": 66067,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__qualify_dataset.py",
+      "hf_path": "reproduction/qualify_dataset.py",
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b"
+    },
+    "reproduction__recovery_recipes.py": {
+      "bytes": 17609,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__recovery_recipes.py",
+      "hf_path": "reproduction/recovery_recipes.py",
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "reproduction__requirements.txt": {
+      "bytes": 160,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__requirements.txt",
+      "hf_path": "reproduction/requirements.txt",
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0"
+    },
+    "reproduction__source.json": {
+      "bytes": 12054,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__source.json",
+      "hf_path": "reproduction/source.json",
+      "sha256": "280c43e38a29ccfc56845dbdf1052f9a606e41d733bb2c88411580e6285b8f79"
+    },
+    "reproduction__source_io.py": {
+      "bytes": 5607,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__source_io.py",
+      "hf_path": "reproduction/source_io.py",
+      "sha256": "0c60eed4968cd342148efbaac7e4fa98f00708d8e6c14c0929928687b9af1ea3"
+    },
+    "reproduction__train.py": {
+      "bytes": 2500,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__train.py",
+      "hf_path": "reproduction/train.py",
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8"
+    },
+    "reproduction__validate.py": {
+      "bytes": 1277,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__validate.py",
+      "hf_path": "reproduction/validate.py",
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b"
+    },
+    "reproduction__validate.sh": {
+      "bytes": 482,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/reproduction__validate.sh",
+      "hf_path": "reproduction/validate.sh",
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+    },
+    "source-checks.json": {
+      "bytes": 9273,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/source-checks.json",
+      "hf_path": "source-checks.json",
+      "sha256": "f4ae071fb76e4fe5de4de007f3f770842eb4d4bd3fddc1fde1c736de40b5cf85"
+    },
+    "source-snapshot.tar.gz": {
+      "bytes": 1094125,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/source-snapshot.tar.gz",
+      "hf_path": "source-snapshot.tar.gz",
+      "sha256": "9a21b6a0791996faf94e45bc0b060a2735f1ab974222d076435b333e20638c4d"
+    },
+    "verify_dataset.py": {
+      "bytes": 1276,
+      "download": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/download/v-9a379cf1c32da2fe/verify_dataset.py",
+      "hf_path": "verify_dataset.py",
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834"
+    }
+  },
+  "baseline": {
+    "metrics": {
+      "Validation calendar_identity auc": 0.686178861788618,
+      "Validation calendar_identity brier": 0.19967727567217364,
+      "Validation full_model auc": 0.6577235772357723,
+      "Validation full_model brier": 0.2023871935203331,
+      "Validation majority_prior auc": 0.5,
+      "Validation majority_prior brier": 0.21651785714285715
+    },
+    "scope": "Existing unmodified runner baseline on public validation only; no holdout scoring"
+  },
+  "configs": [],
+  "dataset": "noaa-incidentnews-shoreline-cleanup",
+  "documents": [
+    [
+      "README.md",
+      "Loading and reproduction"
+    ],
+    [
+      "evaluation.json",
+      "Measured baseline"
+    ],
+    [
+      "LICENSE.md",
+      "Licence and attribution"
+    ]
+  ],
+  "domain": "National Oceanic and Atmospheric Administration (NOAA), Office of Response and Restoration, National Ocean Service",
+  "evaluation_use": "retrospective_research",
+  "github_repository": "earino/factory-noaa-incidentnews-shoreline-cleanup",
+  "hf_repository": "earino/factory-noaa-incidentnews-shoreline-cleanup",
+  "licenses": {
+    "attribution": "None required (public domain); archive owner: Emergency Response Division, Office of Response and Restoration, National Ocean Service, NOAA.",
+    "citation": "",
+    "code": "MIT",
+    "compilation_scope": "Our additional compilation rights only; upstream terms remain in force.",
+    "data_compilation": "CC0-1.0",
+    "source_data": "Public domain (U.S. Government work; no copyright restriction)"
+  },
+  "limitations": [
+    "IncidentNews is a curated set of incidents where NOAA OR&R provided scientific support, not a census of all U.S. oil spills; results do not generalize to unreported or unsupported spills.",
+    "The CSV is a current-vintage snapshot retrieved on 2026-11-30; fields such as potential release and coordinates may have been refined after notification, so this is retrospective research, not proof of historical operational availability.",
+    "The is_measure_shore boolean may collapse 'not used' and 'unknown/not applicable'; value coding must be checked before modeling, and missing responses are excluded.",
+    "Cause tags are excluded because their assignment timing is uncertain; only product, potential volume, location, and notification date are used.",
+    "Potential release volume is not actual release and does not account for differences in toxicity or persistence across commodities.",
+    "Some pre-1985 records come from third-party databases; the 1990 start avoids them but also shortens the series.",
+    "The CSV itself was not downloaded during this research because the scraping service was blocked; row counts and positive rate are estimates from the public index, not measured values.",
+    "NOAA's public-domain statement covers NOAA content; third-party photographs or narrative passages may carry other rights and are excluded from the tabular feature set.",
+    "The task predicts an operational response decision, not spill impact or ecological harm, and should not be read causally.",
+    "The CSV is a current-vintage snapshot; fields such as potential release and coordinates may have been refined after notification, so this is retrospective research, not proof of historical operational availability.",
+    "The publisher measure_shore field, shipped as the target column is_measure_shore, may collapse not used and unknown or not applicable; construction accepts only definitive booleans and excludes other responses, so the negative class means not recorded as applied.",
+    "The population conditions on a non-missing definitive measure_shore value, so target availability is outcome-conditioned even though target values are never used to choose features, thresholds or splits.",
+    "Commodity coarse classes and state parsing are construction rules, not publisher fields; state falls back to unknown when the location text lacks a recognized state name or abbreviation.",
+    "Pre-1990 records and partial-year 2026 are excluded by the frozen date window.",
+    "No full-row availability ledger exists; historical feature availability at notification is unverified.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "post": {
+    "paragraphs": [
+      "At first notification to NOAA OR&R, will this oil spill later be recorded as having shoreline cleanup applied?",
+      "Population: Incidents whose threat value is Oil, open_date from 1990-01-01 through 2025-12-31 inclusive, with at least one valid coordinate, a definitive boolean in the publisher measure_shore field (shipped as the target column is_measure_shore), and a nonempty id; one row per incident id. Threat and date are known at notification; pre-1990 records, partial-year 2026, rows without a parseable open_date, rows without any valid coordinate, rows with a blank or non-boolean measure_shore value, and rows with a blank id are excluded and counted separately.",
+      "Target: 1 if is_measure_shore is true in the snapshot (shoreline cleanup used as a countermeasure), 0 if false; rows with a blank or non-boolean response value are excluded. If the source maps 'unknown/not applicable' to 0, the negative class means 'not recorded as applied'.",
+      "Prediction time: At the notification date open_date, before response measures are recorded.",
+      "Splits: Train: open_date 1990-01-01 to 2012-12-31. Eval: 2013-01-01 to 2018-12-31. Holdout: 2019-01-01 to 2025-12-31. No embargo: outcomes are incident-specific and no feature uses another incident's outcome or a rolling history.",
+      "Outcome horizon: By the close of the incident record in the current snapshot, not a fixed number of days.",
+      "Inputs: commodity: Coarse class derived from the freeform commodity text: crude oil; diesel/gasoline; heavy fuel/bunker; lubricating/hydraulic oil; other/unknown. Missing or unrecognized text maps to other/unknown.; max_ptl_release_gallons: log1p of the publisher maximum potential release in US gallons, which may be a known quantity or the upper bound of a minimum-maximum estimate; missing values remain empty and are not zero.; lat: Approximate incident latitude in decimal degrees; invalid or missing values remain empty.; lon: Approximate incident longitude in decimal degrees; invalid or missing values remain empty.; state: Two-letter USPS state code parsed from the location text when a state name or abbreviation is present; otherwise unknown. Coordinates are not reverse-geocoded without an external polygon source.; month: Calendar month number from 1 through 12 derived from open_date."
+    ],
+    "title": "Noaa Incidentnews Shoreline Cleanup"
+  },
+  "publication_commits": {
+    "github": "bdc9c592005af007a015b024d268b5b6a3a10287",
+    "huggingface": "0eba5c68aee12735a08fbc1c654cf05f64e6e38b"
+  },
+  "qualification": {
+    "gate_version": "1.6.1",
+    "result": "PASSED"
+  },
+  "record_sha256": "340b84254f44ec8374f7d074e61e641e4231c1f6911692fd3f1817f68d016a26",
+  "release_date": "2026-12-01",
+  "release_schema": "factory-1",
+  "release_tag": "v-9a379cf1c32da2fe",
+  "schema_version": 1,
+  "site_revision": 1,
+  "source": {
+    "name": "National Oceanic and Atmospheric Administration (NOAA), Office of Response and Restoration, National Ocean Service",
+    "url": "https://incidentnews.noaa.gov/raw/index"
+  },
+  "splits": {
+    "eval": {
+      "rows": 56
+    },
+    "holdout": {
+      "rows": 65
+    },
+    "train": {
+      "rows": 112
+    }
+  },
+  "summary": "At first notification to NOAA OR&R, will this oil spill later be recorded as having shoreline cleanup applied?",
+  "task_type": "binary-classification",
+  "title": "Noaa Incidentnews Shoreline Cleanup",
+  "urls": {
+    "catalog": "https://earino.github.io/dataset-factory-site/",
+    "github": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup",
+    "github_release": "https://github.com/earino/factory-noaa-incidentnews-shoreline-cleanup/releases/tag/v-9a379cf1c32da2fe",
+    "huggingface": "https://huggingface.co/datasets/earino/factory-noaa-incidentnews-shoreline-cleanup",
+    "huggingface_version": "https://huggingface.co/datasets/earino/factory-noaa-incidentnews-shoreline-cleanup/tree/v-9a379cf1c32da2fe",
+    "version": "https://earino.github.io/factory-noaa-incidentnews-shoreline-cleanup/versions/v-9a379cf1c32da2fe/",
+    "website": "https://earino.github.io/factory-noaa-incidentnews-shoreline-cleanup/"
+  }
+}
