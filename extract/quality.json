@@ -1,0 +1,275 @@
+{
+  "carry_columns": [],
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only public/train.csv, public/eval.csv, and private/holdout.csv are written; no fixture labels, answer scaffolds, or auxiliary evaluation files.",
+      "probes": [],
+      "rationale": "The row unit is one incident; features use only notification-time incident fields and derived calendar/location values. No feature uses another incident outcome, a rolling history, or a label-derived group rate, so no scored label from eval or holdout can reach a row."
+    },
+    "feature_evidence": {
+      "commodity": {
+        "availability": "Freeform product field defined by the publisher; the current snapshot may reflect later refinement.",
+        "source": "https://incidentnews.noaa.gov/raw/index",
+        "status": "verified"
+      },
+      "id": {
+        "availability": "Stable incident identifier in the current CSV snapshot.",
+        "source": "https://incidentnews.noaa.gov/raw/index",
+        "status": "verified"
+      },
+      "lat": {
+        "availability": "Publisher approximate latitude field; the current snapshot may reflect later refinement.",
+        "source": "https://incidentnews.noaa.gov/raw/index",
+        "status": "verified"
+      },
+      "lon": {
+        "availability": "Publisher approximate longitude field; the current snapshot may reflect later refinement.",
+        "source": "https://incidentnews.noaa.gov/raw/index",
+        "status": "verified"
+      },
+      "max_ptl_release_gallons": {
+        "availability": "Publisher maximum potential release field; the current snapshot may reflect later refinement and missingness is preserved.",
+        "source": "https://incidentnews.noaa.gov/raw/index",
+        "status": "verified"
+      },
+      "month": {
+        "availability": "Derived from open_date at construction; depends on the publisher notification date.",
+        "source": "https://incidentnews.noaa.gov/raw/index",
+        "status": "verified"
+      },
+      "open_date": {
+        "availability": "Notification date as defined by the publisher; the current snapshot does not prove historical operational availability at notification.",
+        "source": "https://incidentnews.noaa.gov/raw/index",
+        "status": "verified"
+      },
+      "state": {
+        "availability": "Derived from location text at construction; not an original publisher field and unavailable when the text lacks a state.",
+        "source": "https://incidentnews.noaa.gov/raw/index",
+        "status": "assumed"
+      }
+    },
+    "limitations": [
+      "IncidentNews is a curated set of incidents where NOAA OR&R provided scientific support, not a census of all U.S. oil spills; results do not generalize to unreported or unsupported spills.",
+      "The CSV is a current-vintage snapshot; fields such as potential release and coordinates may have been refined after notification, so this is retrospective research, not proof of historical operational availability.",
+      "The publisher measure_shore field, shipped as the target column is_measure_shore, may collapse not used and unknown or not applicable; construction accepts only definitive booleans and excludes other responses, so the negative class means not recorded as applied.",
+      "The population conditions on a non-missing definitive measure_shore value, so target availability is outcome-conditioned even though target values are never used to choose features, thresholds or splits.",
+      "Commodity coarse classes and state parsing are construction rules, not publisher fields; state falls back to unknown when the location text lacks a recognized state name or abbreviation.",
+      "Potential release volume is not actual release and does not account for differences in toxicity or persistence across commodities.",
+      "Pre-1990 records and partial-year 2026 are excluded by the frozen date window.",
+      "No full-row availability ledger exists; historical feature availability at notification is unverified.",
+      "The task predicts an operational response decision, not spill impact or ecological harm, and should not be read causally."
+    ],
+    "selection": {
+      "evidence": "https://incidentnews.noaa.gov/raw/index and the frozen population rule. Rows with a blank or non-boolean measure_shore value are excluded, which is outcome-availability conditioning rather than outcome-value selection.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "Current-vintage CSV snapshot retrieved for construction; fields such as potential release and coordinates may have been refined after notification.",
+      "kind": "current_snapshot"
+    }
+  },
+  "event_key_column": "open_date",
+  "expected_duplicate_ids": 0,
+  "external_threshold": null,
+  "features": [
+    "commodity",
+    "max_ptl_release_gallons",
+    "lat",
+    "lon",
+    "state",
+    "month"
+  ],
+  "features_documented_at": "prediction_time",
+  "high_cardinality_columns": [
+    "id",
+    "open_date",
+    "max_ptl_release_gallons",
+    "state"
+  ],
+  "id_columns": [
+    "id"
+  ],
+  "label_source_columns": [
+    "measure_shore"
+  ],
+  "measurements": [
+    {
+      "column": "max_ptl_release_gallons",
+      "frame": "Publisher field maximum potential release in US gallons, which may be a known quantity or the upper bound of a minimum-maximum estimate; the shipped feature is log1p of the numeric gallon value.",
+      "unit": "log1p(US gallons)"
+    },
+    {
+      "column": "lat",
+      "frame": "Decimal degrees latitude for the approximate incident location; out-of-range or missing values remain empty.",
+      "unit": "degrees latitude"
+    },
+    {
+      "column": "lon",
+      "frame": "Decimal degrees longitude for the approximate incident location; out-of-range or missing values remain empty.",
+      "unit": "degrees longitude"
+    },
+    {
+      "column": "is_measure_shore",
+      "frame": "Publisher column measure_shore, shipped as is_measure_shore, true if shoreline cleanup was used as a countermeasure; only definitive booleans become labels and unrecognized responses are excluded rather than labeled negative.",
+      "unit": "boolean 0 or 1"
+    }
+  ],
+  "name": "noaa-incidentnews-shoreline-cleanup",
+  "positive_label": 1,
+  "post_hoc_columns": [],
+  "split_windows": {
+    "eval": {
+      "end": "2019-01-01T00:00:00.000",
+      "start": "2013-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2026-01-01T00:00:00.000",
+      "start": "2019-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2013-01-01T00:00:00.000",
+      "start": "1990-01-01T00:00:00.000"
+    }
+  },
+  "splits": {
+    "train": "public/train.csv",
+    "eval": "public/eval.csv",
+    "holdout": "private/holdout.csv"
+  },
+  "target": "is_measure_shore",
+  "task": {
+    "decision_user": "NOAA OR&R Scientific Support Coordinator and state or federal incident responders deciding whether to mobilize shoreline assessment and cleanup resources.",
+    "features": [
+      {
+        "availability": "Recorded or refined in the current snapshot; the original notification text may differ and historical availability at notification is not proven for every row.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Coarse class derived from the freeform commodity text: crude oil; diesel/gasoline; heavy fuel/bunker; lubricating/hydraulic oil; other/unknown. Missing or unrecognized text maps to other/unknown.",
+        "name": "commodity"
+      },
+      {
+        "availability": "Often stated in the notification, but the current snapshot may include later refinement; missingness is preserved.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "log1p of the publisher maximum potential release in US gallons, which may be a known quantity or the upper bound of a minimum-maximum estimate; missing values remain empty and are not zero.",
+        "name": "max_ptl_release_gallons"
+      },
+      {
+        "availability": "The initial notification location may be approximate; the current snapshot may refine it.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Approximate incident latitude in decimal degrees; invalid or missing values remain empty.",
+        "name": "lat"
+      },
+      {
+        "availability": "The initial notification location may be approximate; the current snapshot may refine it.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Approximate incident longitude in decimal degrees; invalid or missing values remain empty.",
+        "name": "lon"
+      },
+      {
+        "availability": "Derived at construction from the location text, not an original publisher field.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Two-letter USPS state code parsed from the location text when a state name or abbreviation is present; otherwise unknown. Coordinates are not reverse-geocoded without an external polygon source.",
+        "name": "state"
+      },
+      {
+        "availability": "Derived from open_date, the publisher notification date.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Calendar month number from 1 through 12 derived from open_date.",
+        "name": "month"
+      }
+    ],
+    "outcome_horizon": "By the close of the incident record in the current snapshot, not a fixed number of days.",
+    "population": "Incidents whose threat value is Oil, open_date from 1990-01-01 through 2025-12-31 inclusive, with at least one valid coordinate, a definitive boolean in the publisher measure_shore field (shipped as the target column is_measure_shore), and a nonempty id; one row per incident id. Threat and date are known at notification; pre-1990 records, partial-year 2026, rows without a parseable open_date, rows without any valid coordinate, rows with a blank or non-boolean measure_shore value, and rows with a blank id are excluded and counted separately.",
+    "prediction_time": "At the notification date open_date, before response measures are recorded.",
+    "question": "At first notification to NOAA OR&R, will this oil spill later be recorded as having shoreline cleanup applied?",
+    "simple_references": "Majority-class rate; calendar-only month control; state-only control. Persistence is not applicable because each incident is a one-off event, not a repeated entity.",
+    "split_policy": "Train open_date 1990-01-01 through 2012-12-31. Eval open_date 2013-01-01 through 2018-12-31. Holdout open_date 2019-01-01 through 2025-12-31. No embargo; outcomes are incident-specific and no feature uses another incident outcome or a rolling history.",
+    "target": "1 if the publisher measure_shore field is true in the snapshot (shoreline cleanup used as a countermeasure), 0 if false; the shipped target column is named is_measure_shore. Rows with a blank or non-boolean response value are excluded rather than labeled negative, so the negative class means not recorded as applied.",
+    "usefulness": "Requires synthesizing product type, potential release size, coastal setting, and season to anticipate whether shoreline assessment and cleanup assets will be needed; response-measure fields are excluded from inputs. This is current-vintage retrospective research, not an operational forecast."
+  },
+  "threshold_seconds": null,
+  "time_column": "open_date",
+  "timing": {
+    "features": {
+      "period": null,
+      "published_days_after_period_end": null,
+      "source_kind": "administrative_record"
+    },
+    "observations": [],
+    "prediction_instant": {
+      "citation": "NOAA IncidentNews raw index defines open_date as the date OR&R was notified of the spill. No separate publication lag or reporting period is documented for individual incident records.",
+      "days_after_period_end": null,
+      "kind": "event_time",
+      "period": null
+    },
+    "row_selection": {
+      "fields": [
+        "threat",
+        "open_date",
+        "lat",
+        "lon",
+        "measure_shore"
+      ],
+      "rule": "Include incidents whose threat value is Oil, whose open_date lies in 1990-01-01 through 2025-12-31, that have at least one in-range coordinate, that carry a definitive boolean in measure_shore, and that have a nonempty id; keep one row per incident id. Rows with unrecognized response values are excluded rather than labeled negative."
+    }
+  },
+  "unit_validation": null,
+  "positive_events": {
+    "train": {
+      "positives": 98,
+      "distinct_events": 90
+    },
+    "eval": {
+      "positives": 41,
+      "distinct_events": 40
+    },
+    "holdout": {
+      "positives": 55,
+      "distinct_events": 54
+    }
+  },
+  "adversarial_battery": {
+    "version": "1.0.0",
+    "ok": true,
+    "input_digest": "74ff4657b9fc3b633616568cc06a94afdff76fe43364be19d236a28de2981d5d",
+    "code": {
+      "artifact_scrub.py": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "leakage_battery.py": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "recovery_recipes.py": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "freeze_sha256": "4cfc9e5b0902c97b1ed251ff6ae873ce084d52139f5ddd50109b776b6d3c96e3",
+    "all_results_sha256": "4662eb37f31b68caf05f992ebe1ae58f0e86722a1f958522185782bc59d6601a",
+    "detail_files": {
+      "results-0000.jsonl": {
+        "sha256": "ddffa9ce755bca9206a6de5433ebb05ed771a2c41c59e61122c7466794dad518",
+        "bytes": 28847
+      }
+    },
+    "exact": [],
+    "failures": [],
+    "flags": [],
+    "flag_count": 0,
+    "attempted": {
+      "statistical": 98,
+      "supervised": 144
+    },
+    "constant_or_uncovered": {
+      "statistical": 17,
+      "supervised": 106
+    },
+    "scope": {
+      "donors": [
+        "self",
+        "all"
+      ],
+      "exploratory_keys": 8,
+      "exploratory_operands": 8,
+      "max_columns": 128,
+      "scored_labels_read": false,
+      "tokens_per_column": 80,
+      "train_labels": "supervised controls only"
+    }
+  }
+}

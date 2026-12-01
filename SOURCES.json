@@ -1,0 +1,23 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://incidentnews.noaa.gov/raw/index",
+    "bytes": 17375,
+    "sha256": "3ff48355304058d3bf7bd3d6e90e8ffdec2f6d9a73cf9d7e62e3c842a437cf79",
+    "retrieved_at_unix": 1796139822.4706137,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://incidentnews.noaa.gov/raw/index",
+    "bytes": 17375,
+    "sha256": "3ff48355304058d3bf7bd3d6e90e8ffdec2f6d9a73cf9d7e62e3c842a437cf79",
+    "retrieved_at_unix": 1796139823.5014496,
+    "transport_attempts": 1
+  },
+  "incidents.csv": {
+    "url": "https://incidentnews.noaa.gov/raw/incidents.csv",
+    "bytes": 3230261,
+    "sha256": "d1eb0119057e235ef60eead5cef9a05e3f12e61823f84a00f73a0e9a37caab03",
+    "retrieved_at_unix": 1796139827.404754,
+    "transport_attempts": 1
+  }
+}

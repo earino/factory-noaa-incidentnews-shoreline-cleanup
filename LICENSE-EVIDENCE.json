@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "terms_url": "https://incidentnews.noaa.gov/raw/index",
+  "terms_sha256": "3ff48355304058d3bf7bd3d6e90e8ffdec2f6d9a73cf9d7e62e3c842a437cf79",
+  "documentation_url": "https://incidentnews.noaa.gov/raw/index",
+  "documentation_sha256": "3ff48355304058d3bf7bd3d6e90e8ffdec2f6d9a73cf9d7e62e3c842a437cf79",
+  "quoted_excerpt": "The contents are in the public domain; there is no copyright restriction.",
+  "excerpt_found": true,
+  "excerpt_match": "contiguous",
+  "scope": "Captured publisher bytes and quote presence; semantic applicability reviewed separately"
+}

@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "check": "Source download",
+      "observed": "file incidents.csv; size bytes 3230261; sha256 d1eb0119057e235ef60eead5cef9a05e3f12e61823f84a00f73a0e9a37caab03",
+      "expected": "A nonempty CSV downloaded from the published NOAA IncidentNews raw URL",
+      "passed": true
+    },
+    {
+      "check": "Required source fields",
+      "observed": "observed headers ['id', 'open_date', 'name', 'location', 'lat', 'lon', 'threat', 'tags', 'commodity', 'measure_skim', 'measure_shore', 'measure_bio', 'measure_disperse', 'measure_burn', 'max_ptl_release_gallons', 'posts', 'description']",
+      "expected": "required names present ['id', 'open_date', 'measure_shore', 'threat', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'location']",
+      "passed": true
+    },
+    {
+      "check": "Source rows",
+      "observed": "rows read 4953",
+      "expected": "nonzero row count",
+      "passed": true
+    },
+    {
+      "check": "Threat values present",
+      "observed": "Oil row count 2952; other row count 2001; most common threat values {'Oil': 2952, '': 1340, 'Chemical': 337, 'Other': 324}",
+      "expected": "Oil threat incidents exist; other threat values may exist in the file and are excluded by the frozen population",
+      "passed": true
+    },
+    {
+      "check": "Notification date parsing",
+      "observed": "parseable open_date count 4953; unparseable or blank count 0",
+      "expected": "open_date values parse as calendar dates; unparseable rows are excluded from the population rather than labeled",
+      "passed": true
+    },
+    {
+      "check": "Response target encoding",
+      "observed": "definitive true count 215; definitive false count 44; unrecognized or blank count 4694; blank count 4694; raw values among dated Oil rows {'': 2714, '1': 196, '0': 42}",
+      "expected": "the publisher column measure_shore carries definitive booleans; unrecognized and blank responses are excluded and never treated as negative labels",
+      "passed": true
+    },
+    {
+      "check": "Coordinate parsing",
+      "observed": "parseable lat count 4953; parseable lon count 4953; rows with at least one valid coordinate 4953; out-of-range lat count 0; out-of-range lon count 4",
+      "expected": "At least some rows carry valid coordinates; out-of-range coordinates are treated as missing and never as zero",
+      "passed": true
+    },
+    {
+      "check": "Publisher source example incident 10692",
+      "observed": "incident 10692 found; threat Oil; open_date 2023-11-16; raw measure_shore value ",
+      "expected": "Incident 10692 is present with Oil primary threat and a parseable open_date consistent with the publisher page dated 2023-11-16",
+      "passed": true
+    },
+    {
+      "check": "Population size",
+      "observed": "included rows 233; Oil rows 2952; excluded pre-1990 164; excluded 2026 or later 117; excluded unparseable date 0; excluded without valid coordinate 0; excluded without definitive label 2438; excluded blank id 0",
+      "expected": "A nonempty population of Oil incidents from 1990-01-01 through 2025-12-31 with at least one valid coordinate, a definitive measure_shore boolean, and a nonempty id; the recorded exclusion categories account for every Oil row",
+      "passed": true
+    },
+    {
+      "check": "Included notification dates",
+      "observed": "minimum 1999-02-04 00:00:00; maximum 2025-10-13 00:00:00; outside window count 0",
+      "expected": "All included open_date values lie in the half-open range from 1990-01-01 through 2026-01-01",
+      "passed": true
+    },
+    {
+      "check": "Incident identifier stability",
+      "observed": "row count 233; unique id count 233; blank id count 0; duplicate examples []",
+      "expected": "Every included row has a nonempty id value and appears exactly once",
+      "passed": true
+    },
+    {
+      "check": "Included target classes",
+      "observed": "positive count 194; negative count 39",
+      "expected": "Both target classes 1 and 0 are present in the included population",
+      "passed": true
+    },
+    {
+      "check": "Potential release volume",
+      "observed": "nonmissing included count 188; blank included count 45; unparsed nonblank count 0; unparsed examples {}; negative count 0; nonfinite count 0",
+      "expected": "max_ptl_release_gallons is a plain numeric gallon quantity when present; blank and non-numeric values remain missing and are never zero, and no negative or non-finite gallon value appears",
+      "passed": true
+    },
+    {
+      "check": "Included coordinate coverage",
+      "observed": "both coordinates count 233; exactly one coordinate count 0; neither coordinate count 0",
+      "expected": "Every included row has at least one in-range coordinate, matching the frozen population rule",
+      "passed": true
+    },
+    {
+      "check": "Commodity coarse classes",
+      "observed": "value counts {'crude oil': 77, 'other/unknown': 73, 'diesel/gasoline': 53, 'heavy fuel/bunker': 30}",
+      "expected": "values drawn only from crude oil, diesel/gasoline, heavy fuel/bunker, lubricating/hydraulic oil and other/unknown",
+      "passed": true
+    },
+    {
+      "check": "Calendar month derivation",
+      "observed": "distinct month values [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "expected": "month is an integer from 1 through 12 derived from open_date",
+      "passed": true
+    },
+    {
+      "check": "State derivation",
+      "observed": "shipped state counts {'LA': 53, 'unknown': 41, 'CA': 17, 'WA': 15, 'NJ': 15, 'AK': 14, 'TX': 14, 'VA': 7, 'FL': 6, 'NY': 6, 'MA': 6, 'MS': 6, 'DE': 5, 'OR': 4, 'MD': 3, 'MI': 3, 'ME': 2, 'PA': 2, 'GA': 2, 'OH': 2}; unknown count 41",
+      "expected": "state is either a two-letter USPS code parsed from the location text or the literal unknown when no state was recognized",
+      "passed": true
+    },
+    {
+      "check": "Date split assignment",
+      "observed": "summary {'train': {'rows': 112, 'positives': 98, 'negatives': 14}, 'eval': {'rows': 56, 'positives': 41, 'negatives': 15}, 'holdout': {'rows': 65, 'positives': 55, 'negatives': 10}}; unassigned count 0",
+      "expected": "Every included row is assigned to exactly one half-open window: train 1990-01-01 through 2013-01-01, eval 2013-01-01 through 2019-01-01, holdout 2019-01-01 through 2026-01-01, with nonempty class rows in each split",
+      "passed": true
+    },
+    {
+      "check": "Split window membership",
+      "observed": "window summaries [('train', 112, '1999-02-04', '2012-10-31', True), ('eval', 56, '2013-01-15', '2018-12-09', True), ('holdout', 65, '2019-02-06', '2025-10-13', True)]",
+      "expected": "Each split contains only rows inside its own half-open date window",
+      "passed": true
+    },
+    {
+      "check": "Output column contract",
+      "observed": "columns ['id', 'open_date', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'state', 'month', 'is_measure_shore']",
+      "expected": "columns exactly ['id', 'open_date', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'state', 'month', 'is_measure_shore']",
+      "passed": true
+    },
+    {
+      "check": "Post-hoc response and narrative fields excluded",
+      "observed": "response measure columns []; narrative or location columns []; output columns ['id', 'open_date', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'state', 'month', 'is_measure_shore']",
+      "expected": "Only the shipped target column is_measure_shore is present; every other response measure column plus description, posts, name, tags and location text are excluded from the outputs",
+      "passed": true
+    },
+    {
+      "check": "Feature missingness preserved",
+      "observed": "missing max_ptl_release_gallons count 45; missing lat count 0; missing lon count 0; other or unknown commodity count 73; unknown state count 41",
+      "expected": "Missing numeric feature values stay empty and are never imputed as zero; missing commodity text and unrecognized state text use the declared unknown category; counts match the constructed rows",
+      "passed": true
+    },
+    {
+      "check": "Written split file for train",
+      "observed": "header ['id', 'open_date', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'state', 'month', 'is_measure_shore']; rows 112",
+      "expected": "header exactly ['id', 'open_date', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'state', 'month', 'is_measure_shore'] with row count 112",
+      "passed": true
+    },
+    {
+      "check": "Written split file for eval",
+      "observed": "header ['id', 'open_date', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'state', 'month', 'is_measure_shore']; rows 56",
+      "expected": "header exactly ['id', 'open_date', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'state', 'month', 'is_measure_shore'] with row count 56",
+      "passed": true
+    },
+    {
+      "check": "Written split file for holdout",
+      "observed": "header ['id', 'open_date', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'state', 'month', 'is_measure_shore']; rows 65",
+      "expected": "header exactly ['id', 'open_date', 'commodity', 'max_ptl_release_gallons', 'lat', 'lon', 'state', 'month', 'is_measure_shore'] with row count 65",
+      "passed": true
+    }
+  ]
+}

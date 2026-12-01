@@ -1,0 +1,132 @@
+{
+  "construction": {
+    "access_recipe": "GET https://incidentnews.noaa.gov/raw/incidents.csv (documented at about 2 MB). Read with pandas.read_csv using utf-8-sig with a UTF-8 and then latin-1 fallback, trying the C parser first and the Python parser as a fallback; the published file replaces embedded newlines with a vertical tab so each incident stays on one physical line. Headers observed in the current snapshot are id, open_date, name, location, lat, lon, threat, tags, commodity, measure_skim, measure_shore, measure_bio, measure_disperse, measure_burn, max_ptl_release_gallons, posts and description. The shoreline countermeasure flag is the measure_shore column (publisher definition: true if Shoreline Cleanup was used as a countermeasure); it is shipped as the target column is_measure_shore. Keep only id, open_date, threat, commodity, max_ptl_release_gallons, lat, lon and location as inputs plus measure_shore as the label, and drop description, posts, name, tags and every other measure_* column. Parse open_date, build the coarse commodity class, parse state from the location text, take month from open_date, transform the potential release with log1p, apply the fixed date splits, and write train.csv, eval.csv and holdout.csv.",
+    "expected_size": "Documented download is about 2 MB. The browse index shows 199 pages at 25 rows per page (about 5,000 incidents across all years), and the published yearly counts sum to about 4,105 incidents for 1990-2025. After restricting to oil-threat incidents with valid labels and coordinates, expect a few thousand rows; exact row and positive counts were not verified because the CSV fetch was blocked during research.",
+    "format": "CSV (UTF-8, comma-separated, header row, one row per incident; booleans 1/0; dates YYYY-MM-DD; embedded newlines replaced by a vertical tab).",
+    "source_examples": "Incident 10692 (2023-11-16) displays 'Primary threat: Oil', 'Tags: Pipeline', 'Products of concern: Louisiana sweet crude', 'Total amount at risk of spill: 1,100,000 gallons', and 'Shoreline Cleanup: Unknown/Not applicable'. Incident 11246 (2026-11-18) displays 'Primary threat: Oil' and its notification text states 'worst case discharge being 160 gallons'."
+  },
+  "dataset_id": "noaa-incidentnews-shoreline-cleanup",
+  "evidence": [
+    {
+      "claim": "NOAA explicitly places the downloadable CSV contents in the public domain.",
+      "quote": "The contents are in the public domain; there is no copyright restriction.",
+      "url": "https://incidentnews.noaa.gov/raw/index"
+    },
+    {
+      "claim": "The row unit is one incident, supporting independent observations.",
+      "quote": "Each row is an incident.",
+      "url": "https://incidentnews.noaa.gov/raw/index"
+    },
+    {
+      "claim": "The label field is defined as shoreline cleanup used as a countermeasure.",
+      "quote": "True if Shoreline Cleanup was used as a countermeasure.",
+      "url": "https://incidentnews.noaa.gov/raw/index"
+    },
+    {
+      "claim": "open_date is the notification date, which fixes the decision instant.",
+      "quote": "The date OR&R was notified of the spill.",
+      "url": "https://incidentnews.noaa.gov/raw/index"
+    },
+    {
+      "claim": "The release volume is a potential-release estimate, not a realized quantity.",
+      "quote": "This may be a known quantity or the upper bound of a minimum-maximum estimate.",
+      "url": "https://incidentnews.noaa.gov/raw/index"
+    },
+    {
+      "claim": "The archive covers thousands of incidents over three decades and publishes yearly counts.",
+      "quote": "It contains information on thousands of historical incidents spanning 30 years of OR&R spill response.",
+      "url": "https://incidentnews.noaa.gov/"
+    },
+    {
+      "claim": "The browse index is the complete public incident list and paginates 199 pages at 25 rows each.",
+      "quote": "This is the complete list of all publicly released information on any incidents.",
+      "url": "https://incidentnews.noaa.gov/browse/date"
+    },
+    {
+      "claim": "Incident records display the response-measure statuses used to build the label and the product/volume fields used as inputs.",
+      "quote": "Shoreline Cleanup:",
+      "url": "https://incidentnews.noaa.gov/incident/10692"
+    },
+    {
+      "claim": "17 U.S.C. 105 supplies the statutory public-domain basis for U.S. Government works, independent of any publisher licence grant.",
+      "quote": "Copyright protection under this title is not available for any work of the United States Government",
+      "url": "https://www.law.cornell.edu/uscode/text/17/105"
+    }
+  ],
+  "limitations": [
+    "IncidentNews is a curated set of incidents where NOAA OR&R provided scientific support, not a census of all U.S. oil spills; results do not generalize to unreported or unsupported spills.",
+    "The CSV is a current-vintage snapshot retrieved on 2026-11-30; fields such as potential release and coordinates may have been refined after notification, so this is retrospective research, not proof of historical operational availability.",
+    "The is_measure_shore boolean may collapse 'not used' and 'unknown/not applicable'; value coding must be checked before modeling, and missing responses are excluded.",
+    "Cause tags are excluded because their assignment timing is uncertain; only product, potential volume, location, and notification date are used.",
+    "Potential release volume is not actual release and does not account for differences in toxicity or persistence across commodities.",
+    "Some pre-1985 records come from third-party databases; the 1990 start avoids them but also shortens the series.",
+    "The CSV itself was not downloaded during this research because the scraping service was blocked; row counts and positive rate are estimates from the public index, not measured values.",
+    "NOAA's public-domain statement covers NOAA content; third-party photographs or narrative passages may carry other rights and are excluded from the tabular feature set.",
+    "The task predicts an operational response decision, not spill impact or ecological harm, and should not be read causally."
+  ],
+  "reason": "NOAA IncidentNews is a directly downloadable single CSV with field definitions and an explicit public-domain statement from the publisher; its incident-level response-measure fields provide a binary label that can be predicted only from notification-time product, potential-volume, location and date fields, so rows are independent incidents and no lag or rolling feature can leak a later target.",
+  "source": {
+    "attribution": "None required (public domain); archive owner: Emergency Response Division, Office of Response and Restoration, National Ocean Service, NOAA.",
+    "citation": "",
+    "documentation_url": "https://incidentnews.noaa.gov/raw/index",
+    "license": "Public domain (U.S. Government work; no copyright restriction)",
+    "publisher": "National Oceanic and Atmospheric Administration (NOAA), Office of Response and Restoration, National Ocean Service",
+    "redistribution": true,
+    "terms_excerpt": "The contents are in the public domain; there is no copyright restriction.",
+    "terms_url": "https://incidentnews.noaa.gov/raw/index",
+    "urls": [
+      "https://incidentnews.noaa.gov/raw/incidents.csv"
+    ]
+  },
+  "task": {
+    "decision_user": "NOAA OR&R Scientific Support Coordinator and state/federal incident responders deciding whether to mobilize shoreline assessment and cleanup resources.",
+    "features": [
+      {
+        "availability": "Freeform product field defined by the publisher; the current snapshot may reflect later refinement.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Coarse class derived from the freeform commodity text: crude oil; diesel/gasoline; heavy fuel/bunker; lubricating/hydraulic oil; other/unknown. Missing or unrecognized text maps to other/unknown.",
+        "name": "commodity"
+      },
+      {
+        "availability": "Publisher maximum potential release field; the current snapshot may reflect later refinement and missingness is preserved.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "log1p of the publisher maximum potential release in US gallons, which may be a known quantity or the upper bound of a minimum-maximum estimate; missing values remain empty and are not zero.",
+        "name": "max_ptl_release_gallons"
+      },
+      {
+        "availability": "Publisher approximate latitude field; the current snapshot may reflect later refinement.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Approximate incident latitude in decimal degrees; invalid or missing values remain empty.",
+        "name": "lat"
+      },
+      {
+        "availability": "Publisher approximate longitude field; the current snapshot may reflect later refinement.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Approximate incident longitude in decimal degrees; invalid or missing values remain empty.",
+        "name": "lon"
+      },
+      {
+        "availability": "Derived from location text at construction; not an original publisher field and unavailable when the text lacks a state.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Two-letter USPS state code parsed from the location text when a state name or abbreviation is present; otherwise unknown. Coordinates are not reverse-geocoded without an external polygon source.",
+        "name": "state"
+      },
+      {
+        "availability": "Derived from open_date at construction; depends on the publisher notification date.",
+        "evidence_url": "https://incidentnews.noaa.gov/raw/index",
+        "meaning": "Calendar month number from 1 through 12 derived from open_date.",
+        "name": "month"
+      }
+    ],
+    "outcome_horizon": "By the close of the incident record in the current snapshot, not a fixed number of days.",
+    "population": "Incidents whose threat value is Oil, open_date from 1990-01-01 through 2025-12-31 inclusive, with at least one valid coordinate, a definitive boolean in the publisher measure_shore field (shipped as the target column is_measure_shore), and a nonempty id; one row per incident id. Threat and date are known at notification; pre-1990 records, partial-year 2026, rows without a parseable open_date, rows without any valid coordinate, rows with a blank or non-boolean measure_shore value, and rows with a blank id are excluded and counted separately.",
+    "prediction_time": "At the notification date open_date, before response measures are recorded.",
+    "question": "At first notification to NOAA OR&R, will this oil spill later be recorded as having shoreline cleanup applied?",
+    "simple_references": "Majority-class rate; calendar-only month control; state-only control. Persistence is not applicable because each incident is a one-off event, not a repeated entity.",
+    "split_policy": "Train: open_date 1990-01-01 to 2012-12-31. Eval: 2013-01-01 to 2018-12-31. Holdout: 2019-01-01 to 2025-12-31. No embargo: outcomes are incident-specific and no feature uses another incident's outcome or a rolling history.",
+    "target": "1 if is_measure_shore is true in the snapshot (shoreline cleanup used as a countermeasure), 0 if false; rows with a blank or non-boolean response value are excluded. If the source maps 'unknown/not applicable' to 0, the negative class means 'not recorded as applied'.",
+    "usefulness": "Requires synthesizing product type, potential release size, coastal setting, and season to anticipate whether shoreline assessment and cleanup assets will be needed; response-measure fields are excluded from inputs. This is current-vintage retrospective research, not an operational forecast."
+  },
+  "title": "Will a reported U.S. coastal oil spill require shoreline cleanup? Forward prediction from NOAA IncidentNews notification records",
+  "verdict": "ready"
+}
